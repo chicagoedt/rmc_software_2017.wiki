@@ -23,3 +23,7 @@ The node uses the position of the servo to determine its rotation angle, and the
 # Miscellaneous Tips
 * If you have trouble uploading the code to the Teensy, and it complains about the board not responding to USB-based request (even if you're pressing the button), just make sure your permissions when running the Arduino program are good (just use `sudo` as a hack).
 * If the rosserial node complains about not being able to sync with the device, just make sure your node executes the spin (you can't omit that).
+
+# TODO
+- [ ] fix stupid udev rules so that I don't have to use `/dev/ttyACM0` every time (does it change based on host device?)
+- [ ] fix permission error so I don't need to run Arduino using `sudo`
