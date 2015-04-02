@@ -25,6 +25,7 @@ I'm using the rosserial_arduino library to interface with the Teensy. Essentiall
 ## Published TF (no topics)
 * parent: servo_mount
 * child: camera
+
 The node uses the position of the servo to determine its rotation angle, and then broadcast a TF based on that.
 
 # Miscellaneous Tips
