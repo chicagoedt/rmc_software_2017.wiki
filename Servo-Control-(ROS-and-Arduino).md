@@ -13,7 +13,7 @@ We will need to control a servo (and get feedback) that rotates the mounted came
 
 # Specs for teensy node (not finalized yet)
 ## Subscribed Topics
-* `/transform` from ARUCO node of type `geometry_msgs/TransformStamped`: This transform message contains the tf from camera to the ARUCO board. The node will extract the y-component of this tf and based on this value, will control the servo to go left or right.
+* `/transform` from ARUCO node of type `geometry_msgs/TransformStamped`: This transform message contains the tf from camera to the ARUCO board. The node will extract the y-component of this tf and based on this value, will control the servo to go left or right. For now, we will simply check whether the transform (and hence, the board relative to the camera) is to the left or to the right (using just one dimension), and that will determine what direction (not angular speed) we will rotate the servo at. Also, once the transform is within a certain threshold of the center, we will not rotate (to avoid jittering back and forth trying to center it).
 
 ## Published TF (no topics)
 * parent: servo_mount
