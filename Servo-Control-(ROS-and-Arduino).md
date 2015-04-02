@@ -8,3 +8,11 @@ We will need to control a servo (and get feedback) that rotates the mounted came
  - [x] Instead of an Arduino, I'm attempting to use a [Teensy 3.0](http://www.pjrc.com/teensy/index.html), since it's mostly compatible with Arduino. Confirmed working with rosserial.
  - [ ] Simple servo controller (ADC) with feedback (hacked from linear potentiometer in servo).
  - [ ] incorporate feedback to broadcast transform for camera frame
+
+# Specs for teensy node (not finalized yet)
+## Subscribed Topics
+* `/transform` from ARUCO node of type `geometry_msgs/TransformStamped`: This transform message contains the tf from camera to the ARUCO board. The node will extract the y-component of this tf and based on this value, will control the servo to go left or right.
+## Published TF (no topics)
+* parent: camera_mount
+* child: camera
+The node uses the feedback from the servo to determine its rotation angle, and then broadcast a TF based on that.
