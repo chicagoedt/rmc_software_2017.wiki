@@ -8,7 +8,7 @@ We will need to control a servo (and get feedback) that rotates the mounted came
 # First attempt: using a Teensy
  - [x] Instead of an Arduino, I'm attempting to use a [Teensy 3.0](http://www.pjrc.com/teensy/index.html), since it's mostly compatible with Arduino. Confirmed working with rosserial.
  - [x] Simple servo controller (ADC) with ~~feedback (hacked from linear potentiometer in servo).~~ We decided to go without feedback, because we can keep the servo motion increments (sweep-like) small enough so that we assume our servo position is the same as the command we give it.
- - [ ] incorporate feedback to broadcast transform for camera frame
+ - [x] incorporate feedback to broadcast transform for camera frame
  - [ ] Subscribe to ARUCO transform message to determine how to rotate servo.
 
 # Specs for teensy node (not finalized yet)
