@@ -16,9 +16,9 @@ We will need to control a servo (and get feedback) that rotates the mounted came
 * `/transform` from ARUCO node of type `geometry_msgs/TransformStamped`: This transform message contains the tf from camera to the ARUCO board. The node will extract the y-component of this tf and based on this value, will control the servo to go left or right.
 
 ## Published TF (no topics)
-* parent: camera_mount
+* parent: servo_mount
 * child: camera
-The node uses the feedback from the servo to determine its rotation angle, and then broadcast a TF based on that.
+The node uses the position of the servo to determine its rotation angle, and then broadcast a TF based on that.
 
 # Miscellaneous Tips
 * If you have trouble uploading the code to the Teensy, and it complains about the board not responding to USB-based request (even if you're pressing the button), just make sure your permissions when running the Arduino program are good (just use `sudo` as a hack).
