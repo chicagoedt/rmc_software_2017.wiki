@@ -18,3 +18,7 @@ We will need to control a servo (and get feedback) that rotates the mounted came
 * parent: camera_mount
 * child: camera
 The node uses the feedback from the servo to determine its rotation angle, and then broadcast a TF based on that.
+
+# Miscellaneous Tips
+* If you have trouble uploading the code to the Teensy, and it complains about the board not responding to USB-based request (even if you're pressing the button), just make sure your permissions when running the Arduino program are good (just use `sudo` as a hack).
+* If the rosserial node complains about not being able to sync with the device, just make sure you're not publishing messages too fast.
