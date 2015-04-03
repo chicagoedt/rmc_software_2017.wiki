@@ -20,7 +20,7 @@ I'm using the rosserial_arduino library to interface with the Teensy. Essentiall
 
 # Specs for teensy node (not finalized yet)
 ## Subscribed Topics
-* `/transform` from ARUCO node of type `geometry_msgs/TransformStamped`: This transform message contains the tf from camera to the ARUCO board. The node will extract the y-component of this tf and based on this value, will control the servo to go left or right. For now, we will simply check whether the transform (and hence, the board relative to the camera) is to the left or to the right (using just one dimension), and that will determine what direction (not angular speed) we will rotate the servo at. Also, once the transform is within a certain threshold of the center, we will not rotate (to avoid jittering back and forth trying to center it).
+* `/transform` from ARUCO node of type `geometry_msgs/TransformStamped`: This transform message contains the tf from camera to the ARUCO board. The node calculates the yaw angle error using arctan(x/z), where x and z are obtained from the transform message. If the angle error is greater than some threshold, then turn the servo in that direction.
 
 ## Published TF (no topics)
 * parent: servo_mount
@@ -35,3 +35,4 @@ The node uses the position of the servo to determine its rotation angle, and the
 # TODO
 - [ ] fix stupid udev rules so that I don't have to use `/dev/ttyACM0` every time (does it change based on host device?)
 - [ ] fix permission error so I don't need to run Arduino using `sudo`
+- [ ] handle multiple ARUCO boards
