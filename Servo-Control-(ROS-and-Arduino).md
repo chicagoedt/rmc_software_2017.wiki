@@ -36,4 +36,6 @@ The node uses the position of the servo to determine its rotation angle, and the
 - [ ] fix stupid udev rules so that I don't have to use `/dev/ttyACM0` every time (does it change based on host device?)
 - [ ] fix permission error so I don't need to run Arduino using `sudo`
 - [ ] handle multiple ARUCO boards
-- [ ] consider delay before broadcasting tf (to make sure servo reaches that position before broadcasting)
+- [ ] ~~consider delay before broadcasting tf (to make sure servo reaches that position before broadcasting)~~
+- [ ] fix inconsistent Timer1 interrupt value. This might be an issue with rosserial or with Servo library.
+- [ ] ???
