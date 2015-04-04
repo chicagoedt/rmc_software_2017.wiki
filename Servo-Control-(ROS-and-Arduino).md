@@ -38,4 +38,4 @@ The node uses the position of the servo to determine its rotation angle, and the
 - [ ] handle multiple ARUCO boards
 - [ ] ~~consider delay before broadcasting tf (to make sure servo reaches that position before broadcasting)~~
 - [ ] fix inconsistent Timer1 interrupt value. This might be an issue with rosserial or with Servo library.
-- [ ] ???
+- [ ] stop rotating upon immediate loss of aruco board (two-stage lost_callback). This is to minimize movement so we can re-find the aruco target. If we still can't find it, we go back to sweep.
