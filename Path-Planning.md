@@ -1,0 +1,2 @@
+# Why we're using SBPL
+Navigating around the RMC arena requires us to be able to drive to goals facing both forwards and backwards. The standard ROS Navigation planner does not support going backwards. So, we found a planner that supports arbitrary motion primitives called [SBPL](http://wiki.ros.org/sbpl). [Here's](http://wiki.ros.org/Events/CoTeSys-ROS-School?action=AttachFile&do=get&target=robschooltutorial_oct10.pdf) a good presentation on it. Their GitHub page is [here](https://github.com/sbpl/sbpl).
