@@ -35,7 +35,7 @@ The node uses the position of the servo to determine its rotation angle, and the
 # TODO
 - [ ] fix stupid udev rules so that I don't have to use `/dev/ttyACM0` every time (does it change based on host device?)
 - [ ] fix permission error so I don't need to run Arduino using `sudo`
-- [ ] handle multiple ARUCO boards
+- [ ] ~~handle multiple ARUCO boards~~
 - [ ] ~~consider delay before broadcasting tf (to make sure servo reaches that position before broadcasting)~~
-- [ ] fix inconsistent Timer1 interrupt value. This might be an issue with rosserial or with Servo library.
-- [ ] stop rotating upon immediate loss of aruco board (two-stage lost_callback). This is to minimize movement so we can re-find the aruco target. If we still can't find it, we go back to sweep.
+- [x] ~~fix inconsistent Timer1 interrupt value. This might be an issue with rosserial or with Servo library.~~ **(using IntervalTimer instead)
+- [x] ~~stop rotating upon immediate loss of aruco board (two-stage lost_callback). This is to minimize movement so we can re-find the aruco target. If we still can't find it, we go back to sweep.~~ **implemented two-stage mode with it first sweeping and then publishing lost message after a longer period.
