@@ -6,7 +6,7 @@ The current design involves mounting a camera on a servo (so it rotates to searc
 I'm using the rosserial_arduino library to interface with the Teensy. Essentially, what happens is that the Teensy acts like a ROS node, and it can send and receive most kinds of ROS messages (at least the basic ones). All you have to do (after installation and stuff) is to write your code in the Arduino IDE (it's like half-ROS half-Arduino code, i.e. it uses both libraries at the same time), and then upload it to the Teensy. Once the Teensy is running and connected over USB port, you run the rosserial node to translate what the Teensy is saying into standard ROS messages. Now, it's as if your Teensy is a real ROS node sending/receiving ROS messages.
 
 
-# How do I get started?
+# How do I get started coding for Arduino/Teensy with ROS?
 * First you need to install the Arduino IDE and the Teensyduino library as described [here](http://www.pjrc.com/teensy/td_download.html).
 * Now [set up rosserial_arduino](http://wiki.ros.org/rosserial_arduino/Tutorials/Arduino%20IDE%20Setup). Note that installation using binaries (section 3.1) will not work according to this [ROS answer](http://answers.ros.org/question/110556/error-creating-ros_lib-with-groovy/?answer=110616#post-id-110616).
 * Now you can plug in the Teensy and upload some code to it (you might have to manually press the button during upload).
@@ -31,7 +31,7 @@ I'm using the rosserial_arduino library to interface with the Teensy. Essentiall
     * The message is true when the teensy has lost the aruco marker and false when it finds it.
     * Sends once upon state change (does not keep sending same value)
 
-## Summary:
+## Summary
 A rosserial node that subscribes to aruco transform node and turns servo towards it, while constantly broadcasting its tf (between servo_mount and camera on the servo).
 
 ## Overall Setup
@@ -39,6 +39,13 @@ A teensy is connected to a Linux-box running ROS over USB cable, and three wires
 
 ## Behavior
 If this teensy node fails to see the marker for a short period (SWEEP_TIMER_LIMIT), it starts sweeping the servo back and forth. If the marker is still not seen for a longer period (LOST_TIMER_LIMIT), the node declares itself lost and publishes a true value on the lost topic once. Whenever the node sees a marker again, it resets both timers and publishes a false value on the lost topic once. As long as the node is not sweeping or lost, it will turn towards the aruco marker.
+
+## How to run the Teensy node
+* copy the udev rules found in the `misc` folder into your udev location (usually `/etc/udev/rules.d/`).
+* Restart your udev service: `sudo service udev restart`.
+* Plug 'er in! (the Teensy, I mean). It should show up as device `/dev/serial/by-id/usb-Teensyduino_USB_Serial_840430-if00`.
+* Run the launch file `teensy-rosserial.launch`. This will run the `rosserial` node (which will send data back and forth between ROS and the teensy).
+* You should be able to see the teensy node broadcasting a /tf (from camera to servo_mount), and publishing a `/servo_camera_state` (and subscribing to `/ar_single_board/transform`.
 
 # Miscellaneous Tips
 * If you have trouble uploading the code to the Teensy, and it complains about the board not responding to USB-based request (even if you're pressing the button), just make sure your permissions when running the Arduino program are good (just use `sudo` as a hack).
