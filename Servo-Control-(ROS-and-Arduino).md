@@ -18,15 +18,27 @@ I'm using the rosserial_arduino library to interface with the Teensy. Essentiall
  - [x] incorporate feedback to broadcast transform for camera frame
  - [x] Subscribe to ARUCO transform message to determine how to rotate servo.
 
-# Specs for teensy node (not finalized yet)
+# Specs for teensy node
 ## Subscribed Topics
-* `/transform` from ARUCO node of type `geometry_msgs/TransformStamped`: This transform message contains the tf from camera to the ARUCO board. The node calculates the yaw angle error using arctan(x/z), where x and z are obtained from the transform message. If the angle error is greater than some threshold, then turn the servo in that direction.
+* `/transform` from ARUCO node of type `geometry_msgs/TransformStamped`: 
+    * This transform message contains the tf from camera to the ARUCO board. The node calculates the yaw angle error using arctan(x/z), where x and z are obtained from the transform message. If the angle error is greater than some threshold, then turn the servo in that direction.
 
-## Published TF (no topics)
-* parent: servo_mount
-* child: camera
+## Published topics: 
+* /tf:
+    * parent: servo_mount
+    * child: camera
+* /servo_camera_state of type `std_msgs::Bool`:
+    * The message is true when the teensy has lost the aruco marker and false when it finds it.
+    * Sends once upon state change (does not keep sending same value)
 
-The node uses the position of the servo to determine its rotation angle, and then broadcast a TF based on that.
+## Summary:
+A rosserial node that subscribes to aruco transform node and turns servo towards it, while constantly broadcasting its tf (between servo_mount and camera on the servo).
+
+## Overall Setup
+A teensy is connected to a Linux-box running ROS over USB cable, and three wires going to a servo. The servo is fixed to the robot, and a camera is mounted on the servo (the rotating part). The camera sends camera data to the Linux-box, which uses ar_sys to detect aruco markers, and then it publishes a transform message (indicating relative pose from camera to marker). This node uses that transform to calculate how far off the marker is from the camera (yaw angle only), and decides to turn in the direction of the marker. This teensy node is programmed in Arduino (for Teensy 3.1) and interfaces with ROS using the rosserial_python serial_node.
+
+## Behavior
+If this teensy node fails to see the marker for a short period (SWEEP_TIMER_LIMIT), it starts sweeping the servo back and forth. If the marker is still not seen for a longer period (LOST_TIMER_LIMIT), the node declares itself lost and publishes a true value on the lost topic once. Whenever the node sees a marker again, it resets both timers and publishes a false value on the lost topic once. As long as the node is not sweeping or lost, it will turn towards the aruco marker.
 
 # Miscellaneous Tips
 * If you have trouble uploading the code to the Teensy, and it complains about the board not responding to USB-based request (even if you're pressing the button), just make sure your permissions when running the Arduino program are good (just use `sudo` as a hack).
