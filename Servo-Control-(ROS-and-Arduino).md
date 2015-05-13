@@ -52,7 +52,7 @@ If this teensy node fails to see the marker for a short period (SWEEP_TIMER_LIMI
 * If the rosserial node complains about not being able to sync with the device, just make sure your node executes the spin (you can't omit that).
 
 # TODO
-- [ ] fix stupid udev rules so that I don't have to use `/dev/ttyACM0` every time (does it change based on host device?)
+- [x] fix stupid udev rules so that I don't have to use `/dev/ttyACM0` every time (does it change based on host device?)
 - [ ] fix permission error so I don't need to run Arduino using `sudo`
 - [ ] ~~handle multiple ARUCO boards~~
 - [ ] ~~consider delay before broadcasting tf (to make sure servo reaches that position before broadcasting)~~
